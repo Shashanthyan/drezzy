@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Drezzy</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png" sizes="200x200" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=20261215-responsive" />
+  <!-- http://127.0.0.1:8090/ -->
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Left / Main Stage -->
+    <main id="stageContainer" class="stage-container">
+      <!-- Top Header inside left/main stage so it adapts smoothly when inspector opens -->
+      <header class="site-header">
+        <a href="#runway" class="brand-logo" data-route="runway">Drezzy.</a>
+        <nav class="main-nav" aria-label="Primary navigation">
+          <button class="nav-link" data-route="new-in">New In</button>
+          <button class="nav-link" data-route="collection">Collection</button>
+          <button class="nav-link is-active" data-route="runway">Runway</button>
+          <button class="nav-link" data-route="journal">Journal</button>
+          <button id="bagNavBtn" class="nav-link nav-bag" data-action="toggle-bag">Bag (<span id="bagCount">0</span>)</button>
+        </nav>
+      </header>
+
+      <!-- RUNWAY VIEW (Default hero lookbook matching the template) -->
+      <section id="runwayView" class="runway-view is-visible" aria-label="Lookbook Runway">
+        <!-- Studio cyclorama background -->
+        <div id="studioBackdrop" class="studio-backdrop"></div>
+        <div class="studio-floor-horizon"></div>
+
+        <!-- Giant editorial background word -->
+        <div class="editorial-word-layer" aria-hidden="true">
+          <span id="editorialWord" class="editorial-word">denim</span>
+        </div>
+
+        <!-- 12-Look Circular Carousel Track -->
+        <div id="carouselStage" class="carousel-stage" tabindex="0" aria-label="Lookbook carousel">
+          <div id="carouselTrack" class="carousel-track"></div>
+        </div>
+
+        <!-- Single-Look Inspector Zoom View (active when drawer is open) -->
+        <div id="inspectorStage" class="inspector-stage" aria-hidden="true">
+          <div id="zoomViewport" class="zoom-viewport">
+            <div id="zoomTransform" class="zoom-transform">
+              <img id="inspectorModelImg" class="inspector-model-img" src="" alt="" />
+              <div id="hotspotLayer" class="hotspot-layer"></div>
+            </div>
+          </div>
+          <button id="resetZoomBtn" class="reset-zoom-btn" type="button" aria-label="Reset zoom" title="Reset zoom">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+              <path d="M2 2L10 10M10 2L2 10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Bottom Left Caption -->
+        <div id="runwayCaption" class="runway-caption">
+          <h1 class="caption-title">Twelve looks, one floor.</h1>
+          <p class="caption-sub">Each look shares one studio surface.</p>
+          <p class="caption-sub">Tap a look to shop the pieces.</p>
+        </div>
+
+        <!-- Bottom Center Thumbnail Strip -->
+        <div id="thumbControls" class="thumb-controls" aria-label="Look selector">
+          <button id="prevLookBtn" class="arrow-btn" type="button" aria-label="Previous look">
+            <svg width="16" height="12" viewBox="0 0 16 12" fill="none" aria-hidden="true">
+              <path d="M15 6H1.5M1.5 6L6.5 1M1.5 6L6.5 11" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div id="thumbStrip" class="thumb-strip" role="tablist" aria-label="All 12 looks"></div>
+          <button id="nextLookBtn" class="arrow-btn" type="button" aria-label="Next look">
+            <svg width="16" height="12" viewBox="0 0 16 12" fill="none" aria-hidden="true">
+              <path d="M1 6H14.5M14.5 6L9.5 1M14.5 6L9.5 11" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- NEW IN VIEW -->
+      <section id="newInView" class="secondary-view" aria-label="New In">
+        <div class="secondary-inner">
+          <div class="secondary-header">
+            <div>
+              <p class="eyebrow">AUTUMN / WINTER 26</p>
+              <h1 class="secondary-title">New In</h1>
+            </div>
+            <div id="newInFilters" class="filter-pills">
+              <button class="filter-pill is-active" data-filter="all">All (36)</button>
+              <button class="filter-pill" data-filter="Topwear">Topwear</button>
+              <button class="filter-pill" data-filter="Outerwear">Outerwear</button>
+              <button class="filter-pill" data-filter="Denim">Denim</button>
+              <button class="filter-pill" data-filter="Trousers">Trousers</button>
+              <button class="filter-pill" data-filter="Shoes">Shoes</button>
+            </div>
+          </div>
+          <div id="newInGrid" class="product-grid"></div>
+        </div>
+      </section>
+
+      <!-- COLLECTION VIEW -->
+      <section id="collectionView" class="secondary-view" aria-label="Collection">
+        <div class="secondary-inner">
+          <div class="secondary-header">
+            <div>
+              <p class="eyebrow">CAPSULE ARCHIVE</p>
+              <h1 class="secondary-title">Twelve looks, one floor.</h1>
+            </div>
+            <p class="secondary-desc">Select any silhouette to open the studio look inspector and shop individual pieces.</p>
+          </div>
+          <div id="collectionGrid" class="collection-grid"></div>
+        </div>
+      </section>
+
+      <!-- JOURNAL VIEW -->
+      <section id="journalView" class="secondary-view" aria-label="Journal">
+        <div class="secondary-inner">
+          <div class="secondary-header">
+            <div>
+              <p class="eyebrow">EDITORIAL DISPATCH</p>
+              <h1 class="secondary-title">Journal</h1>
+            </div>
+            <p class="secondary-desc">Notes on silhouette, fabric tension, and unified studio presentation.</p>
+          </div>
+          <div id="journalGrid" class="journal-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Right-hand "In this look" Dark Drawer (50% Split View) -->
+    <aside id="lookDrawer" class="look-drawer" aria-hidden="true" aria-label="In this look">
+      <div class="drawer-header">
+        <div class="drawer-title-group">
+          <h2 class="drawer-title">IN THIS LOOK <span aria-hidden="true">·</span> <span id="drawerPieceCount" class="drawer-count">3 ITEMS</span></h2>
+          <p class="drawer-subtitle">Digital Atelier <span aria-hidden="true">·</span> Try On</p>
+        </div>
+        <button id="closeDrawerBtn" class="drawer-close-btn" type="button" aria-label="Close look panel">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M1.5 1.5L12.5 12.5M12.5 1.5L1.5 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <section class="try-on-panel" aria-labelledby="tryOnTitle">
+        <div class="try-on-heading">
+          <div>
+            <p class="try-on-eyebrow">DIGITAL ATELIER</p>
+            <h3 id="tryOnTitle" class="try-on-title">Interactive Try-On</h3>
+          </div>
+          <span class="try-on-mark" aria-label="AI powered">AI</span>
+        </div>
+
+        <div class="try-on-studio-stage">
+          <div class="try-on-stage-badges">
+            <span class="try-on-live-badge"><i aria-hidden="true"></i>Studio preview</span>
+            <span class="try-on-look-badge">Full Look <span aria-hidden="true">·</span> <span id="tryOnLookCount">3 Items</span></span>
+          </div>
+          <img id="tryOnStudioImage" class="try-on-studio-image" alt="Collection model preview" />
+
+          <div class="try-on-stage-controls">
+            <div class="try-on-upload-row">
+              <label for="tryOnPhoto" class="try-on-upload-btn">Upload your photo</label>
+              <input id="tryOnPhoto" class="sr-only" type="file" accept="image/jpeg,image/png,image/webp" />
+              <span id="tryOnPhotoName" class="try-on-photo-name">Full-body photo · up to 8 MB</span>
+            </div>
+            <button id="tryOnStartBtn" class="try-on-start-btn" type="button" disabled>Generate Try-On</button>
+            <p class="try-on-powered">Powered by TryOnCloud</p>
+          </div>
+
+          <div id="tryOnResult" class="try-on-result" hidden>
+            <div id="tryOnComparison" class="try-on-comparison" style="--try-on-split: 50%" aria-label="Before and after comparison">
+              <img id="tryOnBeforeImg" class="try-on-compare-img try-on-before-img" alt="Your uploaded photo before try-on" />
+              <div id="tryOnAfterClip" class="try-on-after-clip">
+                <img id="tryOnAfterImg" class="try-on-compare-img" alt="AI try-on result" />
+              </div>
+              <div class="try-on-compare-divider" aria-hidden="true"></div>
+              <span class="try-on-compare-label try-on-before-label">Before</span>
+              <span class="try-on-compare-label try-on-after-label">After</span>
+            </div>
+            <label class="try-on-range-label" for="tryOnRange">Drag to compare</label>
+            <input id="tryOnRange" class="try-on-range" type="range" min="0" max="100" value="50" aria-label="Compare before and after" />
+            <p class="try-on-ai-note">AI-generated preview · Fit and appearance may vary</p>
+            <div class="try-on-result-actions">
+              <button id="tryOnDownloadBtn" class="try-on-secondary-btn" type="button">Download result</button>
+              <button id="tryOnAnotherBtn" class="try-on-secondary-btn" type="button">Try another product</button>
+            </div>
+          </div>
+        </div>
+
+        <p class="try-on-privacy">Your photo is sent to TryOnCloud for processing and is not saved by this website. Each selected item uses one TryOnCloud credit.</p>
+        <p id="tryOnStatus" class="try-on-status" role="status" aria-live="polite"></p>
+        <button id="tryOnDeleteBtn" class="try-on-delete-btn" type="button" hidden>Delete my photo and result</button>
+
+        <div class="try-on-product-details">
+          <label class="try-on-product-control sr-only" aria-hidden="true">
+            <span class="try-on-product-picker">
+              <select id="tryOnProduct" class="try-on-select" aria-label="Choose a product to try on" tabindex="-1">
+                <option value="">Select a piece</option>
+              </select>
+              <img id="tryOnProductPreview" class="try-on-product-preview" alt="" hidden />
+            </span>
+          </label>
+        </div>
+      </section>
+
+      <div class="drawer-outfit-heading">
+        <div><h3>Outfit Details</h3><p>Select an item to try on</p></div>
+      </div>
+      <div id="drawerPieces" class="drawer-pieces"></div>
+
+      <div class="drawer-footer">
+        <div class="complete-look-row">
+          <div>
+            <p class="complete-title">Total (<span id="drawerTotalCount">3 items</span>) <span aria-hidden="true">·</span> <strong id="drawerTotalPrice">$545.00</strong></p>
+            <p id="completeSub" class="complete-sub" hidden>Add all 3 pieces together.</p>
+          </div>
+          <span id="completeBadge" class="items-badge" hidden>3 ITEMS</span>
+        </div>
+        <button id="addFullLookBtn" class="add-full-look-btn" type="button">
+          <span>Add Full Look to Bag</span>
+          <span id="fullLookTotal" class="full-look-total">$545.00</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Shopping Bag Slide-Over Drawer -->
+    <div id="bagOverlay" class="bag-overlay" aria-hidden="true"></div>
+    <aside id="bagDrawer" class="bag-drawer" aria-hidden="true" aria-label="Shopping Bag">
+      <div class="drawer-header">
+        <div class="drawer-title-group">
+          <h2 class="drawer-title">Your Bag</h2>
+          <span id="bagDrawerCount" class="drawer-count">0 items</span>
+        </div>
+        <button id="closeBagBtn" class="drawer-close-btn" type="button" aria-label="Close bag">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M1.5 1.5L12.5 12.5M12.5 1.5L1.5 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <div id="bagItemsList" class="bag-items-list"></div>
+      <div id="bagFooter" class="drawer-footer bag-footer">
+        <div class="bag-summary-row">
+          <span>Subtotal</span>
+          <span id="bagSubtotal">$0.00</span>
+        </div>
+        <p class="bag-shipping-note">Complimentary express courier shipping on full-look orders.</p>
+        <button id="checkoutBtn" class="add-full-look-btn" type="button">
+          <span>Proceed to checkout</span>
+          <span id="checkoutTotal">$0.00</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Subtle Bottom Toast -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script defer src="js/data.js"></script>
+  <script defer src="js/app.js?v=20261215-newin"></script>
+</body>
+</html>
