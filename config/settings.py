@@ -23,9 +23,19 @@ load_dotenv()
 
 SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "dev-only-change-this-key-for-deployment")
 DEBUG = os.environ.get("DJANGO_DEBUG", "true").lower() in {"1", "true", "yes"}
-ALLOWED_HOSTS = [host.strip() for host in os.environ.get("DJANGO_ALLOWED_HOSTS", "127.0.0.1,localhost").split(",") if host.strip()]
+
+ALLOWED_HOSTS = [
+    'drezzyy.onrender.com',
+    'localhost',
+    '127.0.0.1',
+]
 if not DEBUG and SECRET_KEY == "dev-only-change-this-key-for-deployment":
     raise ImproperlyConfigured("Set DJANGO_SECRET_KEY before running with DJANGO_DEBUG=false.")
+
+CSRF_TRUSTED_ORIGINS = [
+    'https://drezzyy.onrender.com',
+]
+
 
 INSTALLED_APPS = [
     "django.contrib.auth",
