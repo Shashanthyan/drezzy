@@ -16,7 +16,10 @@ def load_dotenv():
             continue
         key, value = line.split("=", 1)
         value = value.strip().strip("\"'")
-        os.environ.setdefault(key.strip(), value)
+        key = key.strip()
+        # A blank process environment variable should not mask a value in .env.
+        if value and not os.environ.get(key, "").strip():
+            os.environ[key] = value
 
 
 load_dotenv()
@@ -49,7 +52,6 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
-    "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.middleware.security.SecurityMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",

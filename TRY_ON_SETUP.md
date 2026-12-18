@@ -5,7 +5,7 @@ The storefront keeps its current HTML, CSS, and JavaScript flow. Django serves t
 ## Configure and run on Windows
 
 1. Create a TryOnCloud API key from [the developer portal](https://platform.tryoncloud.com/). The provider currently advertises 10 free try-ons on signup; later generations use credits.
-2. Open `.env` in `D:\website\drezzy` and set `TRYONCLOUD_API_KEY=...`. Keep the key in `.env`; do not put it in `.env.example`, browser JavaScript, or chat.
+2. Copy `.env.example` to `.env` if needed, then set `TRYONCLOUD_API_KEY` to your real key. Keep the key in `.env`; do not put it in `.env.example`, browser JavaScript, or chat.
 3. In a PowerShell terminal opened in `D:\website\drezzy`, run:
 
    ```powershell
@@ -15,6 +15,8 @@ The storefront keeps its current HTML, CSS, and JavaScript flow. Django serves t
    ```
 
 4. Keep the terminal open and browse to <http://127.0.0.1:8001/>. Restart Django after changing `.env` so the server reads the new key. Do not use Python's `http.server` or a static preview; those do not run the API.
+
+For a deployed site, add `TRYONCLOUD_API_KEY` as a secret environment variable in the hosting service's settings, then redeploy or restart the Django service. The local `.env` file is ignored by Git and is not copied to the deployed site. Do not commit a provider key.
 
 ## Provider and request flow
 
